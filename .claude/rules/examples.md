@@ -56,7 +56,7 @@ Referenced by all three hosts.
   `DemoController`. Host-only grids aren't in `SampleGrids.cs`, so they render an empty snippet (as
   before). The old `Content/MVCGridConfig.txt` post-build copy is gone; `CodeSnippetHelper` is kept
   as a thin delegate for view compatibility.
-- Builds only with **VS MSBuild** (see CLAUDE.md).
+- Builds only with **VS MSBuild** (see AGENTS.md).
 - **netstandard-in-Razor quirk:** runtime-compiled views that use netstandard2.0 types (e.g.
   `_MVCGridToolbar.cshtml` calling `DemoToolbar`) fail with CS0012 unless `Web.config` registers the
   netstandard facade under `<compilation><assemblies>` (`<add assembly="netstandard, Version=2.0.0.0, ..."/>`

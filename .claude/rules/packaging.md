@@ -23,7 +23,7 @@ Everything under `tst/` sets `<IsPackable>false</IsPackable>`. Pack one library 
 `dotnet pack src/MVCGrid.Core/MVCGrid.Core.csproj -c Release -o <out>` (`.nupkg` + `.snupkg`).
 The old content-file install model (`NuGetFiles/`, `.pp` transforms, `Install.ps1`,
 `MVCGrid.nuspec`) and the legacy `.nuget/` folder are gone — consumers do the manual host setup in
-CLAUDE.md.
+AGENTS.md.
 
 ## Publishing (`.github/workflows/publish.yml`)
 
