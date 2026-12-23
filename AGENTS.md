@@ -39,7 +39,14 @@ done; Controller mode and a TagHelper are deferred there).
 - **`tst/MVCGrid.Example.Wasm`** — net10 WebAssembly SPA; **it is the GitHub Pages site** (docs +
   live demos, published by `.github/workflows/pages.yml`). There is no `docs/` site.
 
-No test project exists, and there is no CLI test runner or lint step.
+- **`tst/MVCGrid.UnitTests`** — net10.0 xUnit v3 behaviour tests of the core (no adapter, no web
+  host): `QueryStringParser` over a fake `IQueryStringReader`, `MVCGridDefinitionTable.Add`
+  validation, the builder/`GridDefinition` fluent API and defaults, `GridEngine` (authorization,
+  the `RetrieveData` → `GetData` → model flow, paging maths, templates), `QueryOptions` helpers,
+  the CSV and Bootstrap engines (output and `IGridResponse` headers), `HtmlUtility` and the
+  embedded assets. It reaches internals through `Properties/InternalsVisibleTo.cs`.
+  `MVCGridDefinitionTable` is one static table, so each test registers under a unique name
+  (`TestGrids.UniqueName`). The publish workflow runs it before packing; there is no lint step.
 
 ## Build & run
 
@@ -53,6 +60,10 @@ example runs 5.3.0, the central version).
 dotnet build src/MVCGrid.Core/MVCGrid.Core.csproj
 dotnet build src/MVCGrid.MvcWeb/MVCGrid.MvcWeb.csproj
 
+# Unit tests of the core (run the project, not the solution, which needs VS MSBuild):
+dotnet test tst/MVCGrid.UnitTests/MVCGrid.UnitTests.csproj
+dotnet test tst/MVCGrid.UnitTests/MVCGrid.UnitTests.csproj --filter "FullyQualifiedName~QueryStringParserTests"
+
 # The FULL solution needs Visual Studio's MSBuild: the classic example imports
 # Microsoft.WebApplication.targets, which the dotnet CLI lacks (MSB4019). Locate it with
 #   vswhere -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\amd64\MSBuild.exe
@@ -62,7 +73,8 @@ msbuild MVCGrid.sln -t:Build -restore
 dotnet publish tst/MVCGrid.Example.Wasm/MVCGrid.Example.Wasm.csproj -c Release
 ```
 
-To verify a change, demo grids are defined once in `tst/MVCGrid.Example.Common/SampleGrids.cs` and
+To verify a change to the core, run the unit tests first, and add one for the behaviour you
+changed. For what they cannot see (the adapters, the browser script), demo grids are defined once in `tst/MVCGrid.Example.Common/SampleGrids.cs` and
 shown by every host; the quickest loop is the WASM app. CSV/tab export exercises the
 `IGridResponse` path and column URL expressions exercise `IMvcGridUrlBuilder`. Per-host run
 instructions are in `.claude/rules/examples.md`.

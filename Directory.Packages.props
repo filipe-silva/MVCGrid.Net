@@ -10,6 +10,7 @@
     <PackageVersion Include="Microsoft.AspNet.Razor" Version="3.3.0" />
     <PackageVersion Include="Microsoft.AspNet.Web.Optimization" Version="1.1.3" />
     <PackageVersion Include="Microsoft.AspNet.WebPages" Version="3.3.0" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.8.1" />
     <PackageVersion Include="Microsoft.Web.Infrastructure" Version="2.0.0" />
     <PackageVersion Include="Microsoft.Web.LibraryManager.Build" Version="3.0.114" />
     <PackageVersion Include="Newtonsoft.Json" Version="13.0.4" />
@@ -19,6 +20,8 @@
     <PackageVersion Include="Ninject.Web.Common.WebHost" Version="3.3.2" />
     <PackageVersion Include="WebActivatorEx" Version="2.2.0" />
     <PackageVersion Include="WebGrease" Version="1.6.0" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.5" />
+    <PackageVersion Include="xunit.v3" Version="3.2.2" />
   </ItemGroup>
 
 </Project>

@@ -86,4 +86,10 @@ Decisions taken: D2 = **endpoint routing** (`MapMVCGrid`); D4 = **`@Html.MVCGrid
 
 - `dotnet build` handles `MVCGrid.Core`, `MVCGrid.MvcWeb`, and (once created) `MVCGrid.AspNetCore`.
 - The classic **web app** (`MVCGridExample`) still requires **VS2022 MSBuild** (`Microsoft.WebApplication.targets`); `dotnet` can't build it.
-- No automated tests exist; sample apps are the verification surface.
+- The core has unit tests: `tst/MVCGrid.UnitTests` (net10.0, xUnit v3), run with
+  `dotnet test tst/MVCGrid.UnitTests/MVCGrid.UnitTests.csproj` (the project, since the solution
+  needs VS MSBuild) and before every pack in `publish.yml`. They cover query-string parsing,
+  definition-table validation, the fluent builder, `GridEngine` (auth, data flow, paging,
+  templates), `QueryOptions`, the CSV and Bootstrap engines and the embedded assets, through fakes
+  of `IQueryStringReader`/`IGridResponse`. The adapters and `MVCGrid.js` have no automated tests;
+  for them the sample apps remain the verification surface.

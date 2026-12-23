@@ -84,7 +84,7 @@ namespace MVCGrid.Models
                 return null;
             }
 
-            return Filters[columnName];
+            return val;
         }
 
         public string GetAdditionalQueryOptionString(string name)

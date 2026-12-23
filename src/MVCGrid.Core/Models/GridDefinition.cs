@@ -35,6 +35,7 @@ namespace MVCGrid.Models
             this.ItemsPerPage = gridDefaults.ItemsPerPage;
             this.Sorting = gridDefaults.Sorting;
             this.DefaultSortColumn = gridDefaults.DefaultSortColumn;
+            this.DefaultSortDirection = gridDefaults.DefaultSortDirection;
             this.NoResultsMessage = gridDefaults.NoResultsMessage;
             this.NextButtonCaption = gridDefaults.NextButtonCaption;
             this.PreviousButtonCaption = gridDefaults.PreviousButtonCaption;
@@ -45,19 +46,29 @@ namespace MVCGrid.Models
             this.Filtering = gridDefaults.Filtering;
             //this.RenderingEngine = gridDefaults.RenderingEngine;
             this.TemplatingEngine = gridDefaults.TemplatingEngine;
-            this.AdditionalSettings = gridDefaults.AdditionalSettings;
+            // Collections are copied: one GridDefaults usually feeds many grids, and changing one grid's
+            // engines or option names must not change the defaults or the other grids.
+            this.AdditionalSettings = gridDefaults.AdditionalSettings == null ? null
+                : new Dictionary<string, object>(gridDefaults.AdditionalSettings, gridDefaults.AdditionalSettings.Comparer);
             this.RenderingMode = gridDefaults.RenderingMode;
             this.ViewPath = gridDefaults.ViewPath;
             this.ContainerViewPath = gridDefaults.ContainerViewPath;
             this.QueryStringPrefix = gridDefaults.QueryStringPrefix;
             this.ErrorMessageHtml = gridDefaults.ErrorMessageHtml;
-            this.AdditionalQueryOptionNames = gridDefaults.AdditionalQueryOptionNames;
-            this.PageParameterNames = gridDefaults.PageParameterNames;
+            this.AdditionalQueryOptionNames = gridDefaults.AdditionalQueryOptionNames == null ? null
+                : new HashSet<string>(gridDefaults.AdditionalQueryOptionNames, gridDefaults.AdditionalQueryOptionNames.Comparer);
+            this.PageParameterNames = gridDefaults.PageParameterNames == null ? null
+                : new HashSet<string>(gridDefaults.PageParameterNames, gridDefaults.PageParameterNames.Comparer);
             this.AllowChangingPageSize = gridDefaults.AllowChangingPageSize;
             this.MaxItemsPerPage = gridDefaults.MaxItemsPerPage;
             this.AuthorizationType = gridDefaults.AuthorizationType;
 
-            this.RenderingEngines = gridDefaults.RenderingEngines;
+            if (gridDefaults.RenderingEngines != null)
+            {
+                this.RenderingEngines = new RenderingEngineCollection();
+                foreach (var engine in gridDefaults.RenderingEngines)
+                    this.RenderingEngines.Add(new RenderingEngineSetting(engine.Name, engine.Type));
+            }
             this.DefaultRenderingEngineName = gridDefaults.DefaultRenderingEngineName;
         }
 

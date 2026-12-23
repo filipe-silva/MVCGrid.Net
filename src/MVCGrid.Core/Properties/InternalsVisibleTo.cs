@@ -7,3 +7,5 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("MVCGrid.MvcWeb")]
 [assembly: InternalsVisibleTo("MVCGrid.AspNetCore")]
 [assembly: InternalsVisibleTo("MVCGrid.Wasm")]
+// The unit tests drive QueryStringParser, GetData and the definition table directly.
+[assembly: InternalsVisibleTo("MVCGrid.UnitTests")]
