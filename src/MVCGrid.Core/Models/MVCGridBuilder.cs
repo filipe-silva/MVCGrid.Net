@@ -279,7 +279,7 @@ namespace MVCGrid.Models
         /// Adds a rendering engine to the list of configured rendering engines.
         /// </summary>
         /// <param name="name">A unique name.</param>
-        /// <param name="type">The type.</param>
+        /// <param name="renderingEngineType">The rendering engine's type.</param>
         /// <returns></returns>
         public MVCGridBuilder<T1> AddRenderingEngine(string name, Type renderingEngineType)
         {
